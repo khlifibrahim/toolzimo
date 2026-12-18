@@ -1,38 +1,36 @@
 ---
 import { tools } from '../data/tools';
+import ToolCard from './ToolCard.astro';
 
 interface Props {
-  /** Slug of the current tool, so it is left out of "other tools" lists */
+  /** Slug of the current tool, left out of the "Other tools" list */
   exclude?: string;
   heading?: string;
+  /** Show the tool count (used on the home page with the search box) */
+  showCount?: boolean;
 }
 
-const { exclude, heading = 'All tools' } = Astro.props;
+const { exclude, heading = 'All tools', showCount = false } = Astro.props;
 const list = tools.filter((tool) => tool.slug !== exclude);
 ---
 
-<section id="tools" class="tool-section">
-  <h2>{heading}</h2>
-  <ul class="tool-grid">
+<section id="tools" aria-labelledby="tools-heading" class="flex scroll-mt-20 flex-col gap-lg">
+  <div class="flex items-center justify-between">
+    <h2 id="tools-heading" class="text-headline-md text-on-surface">{heading}</h2>
+    {showCount && <span id="tool-count" class="text-label-md text-outline">{list.length} tools</span>}
+  </div>
+
+  <ul class="grid grid-cols-1 items-stretch gap-md sm:grid-cols-2 sm:gap-lg lg:grid-cols-3">
     {
       list.map((tool) => (
         <li>
-          {tool.available ? (
-            <a href={`/${tool.slug}`} class="tool-card">
-              <span class="tool-icon" aria-hidden="true">{tool.icon}</span>
-              <strong>{tool.name}</strong>
-              <span>{tool.description}</span>
-            </a>
-          ) : (
-            <div class="tool-card is-soon">
-              <span class="tool-icon" aria-hidden="true">{tool.icon}</span>
-              <strong>{tool.name}</strong>
-              <span>{tool.description}</span>
-              <em class="badge">Coming soon</em>
-            </div>
-          )}
+          <ToolCard tool={tool} />
         </li>
       ))
     }
   </ul>
+
+  <p id="no-results" hidden class="py-lg text-center text-body-md text-on-surface-variant">
+    No matching tools found. Try another keyword.
+  </p>
 </section>

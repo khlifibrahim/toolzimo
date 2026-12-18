@@ -1,0 +1,15 @@
+---
+// Runs in <head> BEFORE the page is painted, so dark-mode users never see
+// a white flash. `is:inline` tells Astro to keep this script as-is in the HTML.
+---
+
+<script is:inline>
+  (function () {
+    var saved = null;
+    try {
+      saved = localStorage.getItem('toolzimo-theme');
+    } catch (e) {}
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+  })();
+</script>

@@ -1,15 +1,55 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ToolGrid from '../components/ToolGrid.astro';
+import Icon from '../components/Icon.astro';
 ---
 
 <BaseLayout
-  title="Toolzimo"
-  description="Free online tools that work in your browser: hours calculator, Hijri date converter, image to PDF and more. No signup."
+  title="Toolzimo: Free online tools, no signup"
+  description="Free online tools that run in your browser: hours calculator, Hijri date converter, image to PDF and more. Fast, private, no signup."
 >
-  <section class="hero">
-    <h1>Free online tools, fast and private</h1>
-    <p>Simple tools that run in your browser. No signup, no uploads to a server.</p>
-  </section>
-  <ToolGrid />
+  <div class="mx-auto flex w-full max-w-6xl flex-col gap-2xl px-md py-2xl sm:gap-3xl sm:px-xl sm:py-3xl">
+    <section class="mx-auto flex w-full max-w-[42rem] flex-col items-center gap-lg text-center">
+      <div class="flex flex-col gap-sm">
+        <h1 class="text-display-sm text-balance text-on-surface sm:text-display-lg">Free online tools, no signup</h1>
+        <p class="text-body-lg text-pretty text-on-surface-variant">
+          Fast, private utilities that run right in your browser. No clutter, no accounts.
+        </p>
+      </div>
+
+      <label class="relative flex w-full max-w-[32rem] items-center text-left">
+        <span class="sr-only">Search tools</span>
+        <Icon name="search" class="pointer-events-none absolute left-md text-outline" />
+        <input
+          id="tool-search"
+          type="search"
+          placeholder="Search tools (e.g. hours, hijri, pdf)..."
+          class="input pl-2xl shadow-sm placeholder:text-outline focus:ring-2 focus:ring-primary/20 dark:bg-surface-low"
+        />
+      </label>
+    </section>
+
+    <ToolGrid showCount />
+  </div>
 </BaseLayout>
+
+<script>
+  // Filter the tool cards as the user types.
+  const input = document.getElementById('tool-search') as HTMLInputElement | null;
+  const cards = document.querySelectorAll<HTMLElement>('[data-tool-card]');
+  const count = document.getElementById('tool-count');
+  const noResults = document.getElementById('no-results');
+
+  input?.addEventListener('input', () => {
+    const query = input.value.trim().toLowerCase();
+    let visible = 0;
+    cards.forEach((card) => {
+      const match = !query || (card.dataset.toolCard ?? '').includes(query);
+      // Hide the <li> around the card so the grid has no empty cells.
+      card.parentElement!.hidden = !match;
+      if (match) visible++;
+    });
+    if (count) count.textContent = `${visible} ${visible === 1 ? 'tool' : 'tools'}`;
+    if (noResults) noResults.hidden = visible > 0;
+  });
+</script>

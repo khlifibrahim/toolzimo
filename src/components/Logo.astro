@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  small?: boolean;
+}
+
+const { small = false } = Astro.props;
+---
+
+<span class="flex items-center gap-sm">
+  <span
+    class:list={[
+      'flex shrink-0 items-center justify-center rounded-md bg-primary text-on-primary',
+      small ? 'size-7' : 'size-8',
+    ]}
+  >
+    <Icon name="handyman" size={small ? 16 : 18} />
+  </span>
+  <span class:list={['tracking-tight text-on-surface', small ? 'text-title-md' : 'text-title-lg']}>
+    Toolzimo
+  </span>
+</span>

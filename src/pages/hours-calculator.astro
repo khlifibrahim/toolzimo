@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ToolGrid from '../components/ToolGrid.astro';
+import Icon from '../components/Icon.astro';
+import HoursCalculator from '../components/hours/HoursCalculator';
+
+const title = 'Hours Calculator: Add Shifts, Breaks and Decimal Hours';
+const description =
+  'Free hours calculator. Total your work shifts, subtract unpaid breaks, count hours between two times and convert to decimal hours. No signup.';
+
+const steps = [
+  {
+    title: 'Pick a mode',
+    text: 'Total of shifts for a week, hours between two times, one workday with a break, or add and subtract durations.',
+  },
+  {
+    title: 'Enter your times',
+    text: 'Type start and end times and any unpaid break in minutes. Add a row for each extra shift.',
+  },
+  {
+    title: 'Copy your total',
+    text: 'Read the result in hours and minutes and in decimal hours, then click Copy to paste it in your timesheet.',
+  },
+];
+
+// One list feeds both the visible FAQ and the FAQ structured data for Google.
+const faqs = [
+  {
+    q: 'How are decimal hours calculated?',
+    a: 'Minutes are divided by 60 and added to the whole hours. For example, 38 hours and 30 minutes is 38.5 decimal hours, and 7 hours 20 minutes is 7.33.',
+  },
+  {
+    q: 'Can I calculate overnight shifts?',
+    a: 'Yes. If the end time is earlier than the start time, the calculator counts it into the next day. 22:00 to 06:00 gives 8 hours.',
+  },
+  {
+    q: 'Are unpaid breaks subtracted automatically?',
+    a: 'Yes. The minutes you enter in the Break field are taken off that shift and off the total.',
+  },
+  {
+    q: 'Is my data stored anywhere?',
+    a: 'No. Every calculation runs in your browser. Nothing is sent to a server and there is no signup.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+  <div class="mx-auto flex w-full max-w-4xl flex-col gap-2xl px-md py-xl sm:gap-3xl sm:px-xl sm:py-2xl">
+    <section class="flex flex-col gap-lg">
+      <div class="flex flex-col gap-xs">
+        <h1 class="text-headline-sm text-on-surface sm:text-headline-lg">Hours Calculator</h1>
+        <p class="text-body-lg text-pretty text-on-surface-variant">
+          Total your shifts, deduct unpaid breaks, and convert time to decimal hours.
+        </p>
+      </div>
+      <HoursCalculator client:load />
+    </section>
+
+    <section aria-labelledby="how-to-heading" class="flex flex-col gap-md">
+      <h2 id="how-to-heading" class="text-headline-md text-on-surface">How to use</h2>
+      <ol class="grid grid-cols-1 items-stretch gap-md sm:grid-cols-3">
+        {
+          steps.map((step, i) => (
+            <li class="flex h-full flex-col gap-xs rounded-md border border-outline-variant bg-surface-low p-md sm:p-lg">
+              <span class="text-label-md text-primary">Step {i + 1}</span>
+              <h3 class="text-title-md text-on-surface">{step.title}</h3>
+              <p class="text-body-md text-on-surface-variant">{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section aria-labelledby="faq-heading" class="flex flex-col gap-md">
+      <h2 id="faq-heading" class="text-headline-md text-on-surface">Frequently asked questions</h2>
+      <div class="flex flex-col gap-sm">
+        {
+          faqs.map((faq, i) => (
+            <details class="card group overflow-hidden shadow-none" open={i === 0}>
+              <summary class="flex min-h-13 cursor-pointer list-none items-center justify-between gap-md p-md select-none hover:bg-surface-low dark:hover:bg-surface-container [&::-webkit-details-marker]:hidden">
+                <span class="text-title-md text-on-surface">{faq.q}</span>
+                <Icon
+                  name="expandMore"
+                  class="text-on-surface-variant transition-transform duration-150 group-open:rotate-180"
+                />
+              </summary>
+              <div class="border-t border-outline-variant px-md pt-xs pb-md">
+                <p class="pt-sm text-body-md text-on-surface-variant">{faq.a}</p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <ToolGrid heading="Other tools" exclude="hours-calculator" />
+  </div>
+</BaseLayout>

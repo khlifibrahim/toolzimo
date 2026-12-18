@@ -1,180 +1,158 @@
-/* Mobile-first: base styles are for small screens,
-   @media (min-width: ...) blocks add layout for bigger ones. */
+/* Tailwind v4 is compiled at build time by Vite: only the classes we use
+   end up in the final CSS file (no CDN script, no unused CSS). */
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
 
+/* Dark mode is switched by a `dark` class on <html> (see ThemeScript.astro). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Color tokens from the Stitch design.
+   Each color has a light and a dark value. Components use ONE class
+   (e.g. `bg-surface`) and the color switches automatically with the theme,
+   so we never have to write `bg-x dark:bg-y` pairs. */
 :root {
-  --color-bg: #f7f8fa;
-  --color-surface: #ffffff;
-  --color-text: #1d2433;
-  --color-muted: #5b6475;
-  --color-primary: #2f6fed;
-  --color-border: #e3e6ec;
-  --radius: 12px;
-  --max-width: 1080px;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  line-height: 1.5;
-  color: var(--color-text);
-  background: var(--color-bg);
+  --tz-primary: #4f46e5;
+  --tz-on-primary: #ffffff;
+  --tz-primary-container: #eef2ff;
+  --tz-on-primary-container: #3730a3;
+  --tz-surface: #ffffff;
+  --tz-surface-lowest: #ffffff;
+  --tz-surface-low: #f9fafb;
+  --tz-surface-container: #f3f4f6;
+  --tz-surface-high: #e5e7eb;
+  --tz-footer: #f9fafb;
+  --tz-on-surface: #111827;
+  --tz-on-surface-variant: #4b5563;
+  --tz-outline: #6b7280;
+  --tz-outline-variant: #e5e7eb;
+  color-scheme: light;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+.dark {
+  --tz-primary: #818cf8;
+  --tz-on-primary: #1e1b4b;
+  --tz-primary-container: #312e81;
+  --tz-on-primary-container: #e0e7ff;
+  --tz-surface: #0f172a;
+  --tz-surface-lowest: #0b1120;
+  --tz-surface-low: #1e293b;
+  --tz-surface-container: #263348;
+  --tz-surface-high: #334155;
+  --tz-footer: #0b1120;
+  --tz-on-surface: #f8fafc;
+  --tz-on-surface-variant: #cbd5e1;
+  --tz-outline: #94a3b8;
+  --tz-outline-variant: #334155;
+  color-scheme: dark;
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+@theme inline {
+  --color-primary: var(--tz-primary);
+  --color-on-primary: var(--tz-on-primary);
+  --color-primary-container: var(--tz-primary-container);
+  --color-on-primary-container: var(--tz-on-primary-container);
+  --color-surface: var(--tz-surface);
+  --color-surface-lowest: var(--tz-surface-lowest);
+  --color-surface-low: var(--tz-surface-low);
+  --color-surface-container: var(--tz-surface-container);
+  --color-surface-high: var(--tz-surface-high);
+  --color-footer: var(--tz-footer);
+  --color-on-surface: var(--tz-on-surface);
+  --color-on-surface-variant: var(--tz-on-surface-variant);
+  --color-outline: var(--tz-outline);
+  --color-outline-variant: var(--tz-outline-variant);
+  --color-error: #dc2626;
 }
 
-main {
-  flex: 1;
+@theme {
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Named spacing: p-md = 16px, gap-lg = 24px, etc.
+     Careful: in Tailwind v4 these names also feed max-w-*, so max-w-lg would be 24px.
+     For widths, use explicit values like max-w-[32rem]. */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* Type scale: text-display-lg sets size, line height, tracking and weight together. */
+  --text-display-lg: 44px;
+  --text-display-lg--line-height: 52px;
+  --text-display-lg--letter-spacing: -0.75px;
+  --text-display-lg--font-weight: 700;
+  --text-display-sm: 30px;
+  --text-display-sm--line-height: 36px;
+  --text-display-sm--letter-spacing: -0.5px;
+  --text-display-sm--font-weight: 700;
+  --text-headline-lg: 32px;
+  --text-headline-lg--line-height: 40px;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-sm: 24px;
+  --text-headline-sm--line-height: 32px;
+  --text-headline-sm--letter-spacing: -0.25px;
+  --text-headline-sm--font-weight: 700;
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: -0.2px;
+  --text-headline-md--font-weight: 600;
+  --text-title-lg: 18px;
+  --text-title-lg--line-height: 26px;
+  --text-title-lg--letter-spacing: -0.1px;
+  --text-title-lg--font-weight: 600;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--font-weight: 600;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 22px;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--font-weight: 600;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.1px;
+  --text-label-md--font-weight: 500;
 }
 
-a {
-  color: var(--color-primary);
-}
-
-.container {
-  width: 100%;
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 0 1rem;
-}
-
-/* Header */
-.site-header {
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.header-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
-}
-
-.logo {
-  font-weight: 800;
-  font-size: 1.25rem;
-  color: var(--color-text);
-  text-decoration: none;
-}
-
-.nav-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.nav-list a {
-  color: var(--color-muted);
-  text-decoration: none;
-}
-
-.nav-list a:hover,
-.nav-list a[aria-current='page'] {
-  color: var(--color-primary);
-}
-
-/* Home hero */
-.hero {
-  padding: 2rem 0 1rem;
-}
-
-.hero h1 {
-  font-size: 1.75rem;
-  line-height: 1.2;
-  margin: 0 0 0.5rem;
-}
-
-.hero p {
-  color: var(--color-muted);
-  margin: 0;
-}
-
-/* Tool grid */
-.tool-section {
-  padding: 1rem 0 2rem;
-}
-
-.tool-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.tool-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  height: 100%;
-  padding: 1rem;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  color: var(--color-text);
-  text-decoration: none;
-}
-
-a.tool-card:hover {
-  border-color: var(--color-primary);
-}
-
-.tool-card span:not(.tool-icon) {
-  color: var(--color-muted);
-  font-size: 0.95rem;
-}
-
-.tool-icon {
-  font-size: 1.75rem;
-}
-
-.tool-card.is-soon {
-  opacity: 0.7;
-}
-
-.badge {
-  align-self: flex-start;
-  margin-top: 0.25rem;
-  padding: 0.1rem 0.5rem;
-  font-size: 0.8rem;
-  font-style: normal;
-  background: var(--color-bg);
-  border-radius: 999px;
-}
-
-/* Footer */
-.site-footer {
-  border-top: 1px solid var(--color-border);
-  color: var(--color-muted);
-  font-size: 0.9rem;
-}
-
-/* Bigger screens */
-@media (min-width: 640px) {
-  .tool-grid {
-    grid-template-columns: repeat(2, 1fr);
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-sans antialiased;
   }
-  .hero h1 {
-    font-size: 2.25rem;
+  /* One consistent keyboard focus ring for every interactive element. */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
   }
 }
 
-@media (min-width: 960px) {
-  .tool-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
+/* Reusable classes, so long class lists live in one place.
+   @utility (instead of plain CSS classes) lets them work with variants like sm: and hover:. */
+@utility card {
+  @apply rounded-md border border-outline-variant bg-surface-lowest shadow-sm dark:bg-surface-low;
+}
+@utility input {
+  @apply min-h-12 w-full rounded-md border border-outline-variant bg-surface-lowest px-md text-body-lg tabular-nums text-on-surface focus:border-primary focus:outline-none;
+}
+@utility label {
+  @apply text-label-md text-on-surface-variant;
+}
+@utility btn {
+  @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-xs rounded-md px-lg py-sm text-label-lg transition-colors duration-150;
+}
+@utility btn-primary {
+  @apply btn bg-primary text-on-primary hover:opacity-90;
+}
+@utility btn-secondary {
+  @apply btn border border-outline-variant bg-surface-lowest text-on-surface hover:bg-surface-container dark:bg-surface-low;
+}
+@utility btn-tonal {
+  @apply btn bg-primary-container text-on-primary-container hover:opacity-90;
 }

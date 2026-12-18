@@ -1,29 +1,100 @@
 ---
 import { availableTools } from '../data/tools';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
 
-// Used to highlight the link of the page we are on.
 const currentPath = Astro.url.pathname;
+const iconButton =
+  'inline-flex size-11 cursor-pointer items-center justify-center rounded-md text-on-surface-variant transition-colors duration-150 hover:bg-surface-container';
 ---
 
-<header class="site-header">
-  <div class="container header-inner">
-    <a href="/" class="logo">Toolzimo</a>
-    <nav aria-label="Tools">
-      <ul class="nav-list">
+<header class="sticky top-0 z-30 border-b border-outline-variant bg-surface">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-lg px-md sm:px-xl">
+    <a href="/" class="rounded-sm" aria-label="Toolzimo home"><Logo /></a>
+
+    <div class="flex items-center gap-lg">
+      <!-- Desktop nav: hidden on small screens -->
+      <nav aria-label="Primary" class="hidden items-center gap-lg sm:flex">
         {
           availableTools.map((tool) => (
-            <li>
-              <a
-                href={`/${tool.slug}`}
-                aria-current={currentPath === `/${tool.slug}` ? 'page' : undefined}
-              >
-                {tool.name}
-              </a>
-            </li>
+            <a
+              href={`/${tool.slug}`}
+              aria-current={currentPath === `/${tool.slug}` ? 'page' : undefined}
+              class="text-label-lg text-on-surface-variant transition-colors duration-150 hover:text-primary aria-[current=page]:text-primary"
+            >
+              {tool.name}
+            </a>
           ))
         }
-        <li><a href="/#tools">All tools</a></li>
-      </ul>
-    </nav>
+        <a href="/#tools" class="text-label-lg text-on-surface-variant transition-colors duration-150 hover:text-primary">
+          All tools
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-xs">
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class={iconButton}>
+          <span class="dark:hidden"><Icon name="darkMode" /></span>
+          <span class="hidden dark:inline"><Icon name="lightMode" /></span>
+        </button>
+        <button
+          id="menu-toggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          class:list={[iconButton, 'sm:hidden']}
+        >
+          <span class="menu-open"><Icon name="menu" size={22} /></span>
+          <span class="menu-close hidden"><Icon name="close" size={22} /></span>
+        </button>
+      </div>
+    </div>
   </div>
+
+  <!-- Mobile drawer -->
+  <nav id="mobile-nav" aria-label="Primary" hidden class="border-t border-outline-variant sm:hidden">
+    <ul class="flex flex-col px-md py-sm">
+      {
+        [...availableTools.map((t) => ({ href: `/${t.slug}`, name: t.name })), { href: '/#tools', name: 'All tools' }].map(
+          (link) => (
+            <li>
+              <a
+                href={link.href}
+                class="flex min-h-12 items-center justify-between rounded-md px-sm text-title-md text-on-surface hover:bg-surface-container"
+              >
+                <span>{link.name}</span>
+                <Icon name="chevronRight" class="text-outline" />
+              </a>
+            </li>
+          ),
+        )
+      }
+    </ul>
+  </nav>
 </header>
+
+<script>
+  // Astro bundles this <script> as a tiny module: no React needed for two buttons.
+  const root = document.documentElement;
+
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const isDark = root.classList.toggle('dark');
+    try {
+      localStorage.setItem('toolzimo-theme', isDark ? 'dark' : 'light');
+    } catch {
+      // Private mode can block localStorage: the toggle still works for this page.
+    }
+  });
+
+  const menuButton = document.getElementById('menu-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+
+  menuButton?.addEventListener('click', () => {
+    const open = menuButton.getAttribute('aria-expanded') === 'true';
+    menuButton.setAttribute('aria-expanded', String(!open));
+    menuButton.setAttribute('aria-label', open ? 'Open navigation menu' : 'Close navigation menu');
+    menuButton.querySelector('.menu-open')?.classList.toggle('hidden', !open);
+    menuButton.querySelector('.menu-close')?.classList.toggle('hidden', open);
+    if (mobileNav) mobileNav.hidden = open;
+  });
+</script>

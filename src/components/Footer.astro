@@ -1,0 +1,28 @@
+---
+import { availableTools } from '../data/tools';
+import Logo from './Logo.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-outline-variant bg-footer">
+  <div
+    class="mx-auto flex max-w-6xl flex-col gap-lg px-md py-xl sm:flex-row sm:items-center sm:justify-between sm:px-xl"
+  >
+    <a href="/" aria-label="Toolzimo home"><Logo small /></a>
+
+    <nav aria-label="Footer" class="flex flex-col gap-sm sm:flex-row sm:gap-lg">
+      <span class="label sm:hidden">Tools</span>
+      {
+        availableTools.map((tool) => (
+          <a href={`/${tool.slug}`} class="text-body-md text-on-surface-variant hover:text-primary">
+            {tool.name}
+          </a>
+        ))
+      }
+      <a href="/#tools" class="text-body-md text-on-surface-variant hover:text-primary">All tools</a>
+    </nav>
+
+    <p class="text-label-md text-outline">© {year} Toolzimo. Fast, free browser tools.</p>
+  </div>
+</footer>
