@@ -1,0 +1,38 @@
+---
+import { tools } from '../data/tools';
+
+interface Props {
+  /** Slug of the current tool, so it is left out of "other tools" lists */
+  exclude?: string;
+  heading?: string;
+}
+
+const { exclude, heading = 'All tools' } = Astro.props;
+const list = tools.filter((tool) => tool.slug !== exclude);
+---
+
+<section id="tools" class="tool-section">
+  <h2>{heading}</h2>
+  <ul class="tool-grid">
+    {
+      list.map((tool) => (
+        <li>
+          {tool.available ? (
+            <a href={`/${tool.slug}`} class="tool-card">
+              <span class="tool-icon" aria-hidden="true">{tool.icon}</span>
+              <strong>{tool.name}</strong>
+              <span>{tool.description}</span>
+            </a>
+          ) : (
+            <div class="tool-card is-soon">
+              <span class="tool-icon" aria-hidden="true">{tool.icon}</span>
+              <strong>{tool.name}</strong>
+              <span>{tool.description}</span>
+              <em class="badge">Coming soon</em>
+            </div>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</section>

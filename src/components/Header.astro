@@ -1,0 +1,29 @@
+---
+import { availableTools } from '../data/tools';
+
+// Used to highlight the link of the page we are on.
+const currentPath = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo">Toolzimo</a>
+    <nav aria-label="Tools">
+      <ul class="nav-list">
+        {
+          availableTools.map((tool) => (
+            <li>
+              <a
+                href={`/${tool.slug}`}
+                aria-current={currentPath === `/${tool.slug}` ? 'page' : undefined}
+              >
+                {tool.name}
+              </a>
+            </li>
+          ))
+        }
+        <li><a href="/#tools">All tools</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
