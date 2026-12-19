@@ -2,12 +2,22 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ToolGrid from '../components/ToolGrid.astro';
 import Icon from '../components/Icon.astro';
+import JsonLd from '../components/JsonLd.astro';
+
+const siteSchema = {
+  '@type': 'WebSite',
+  name: 'Toolzimo',
+  url: Astro.site?.href,
+  description: 'Free online tools that run in your browser. No signup.',
+};
 ---
 
 <BaseLayout
   title="Toolzimo: Free online tools, no signup"
   description="Free online tools that run in your browser: hours calculator, Hijri date converter, image to PDF and more. Fast, private, no signup."
 >
+  <JsonLd slot="head" data={siteSchema} />
+
   <div class="mx-auto flex w-full max-w-6xl flex-col gap-2xl px-md py-2xl sm:gap-3xl sm:px-xl sm:py-3xl">
     <section class="mx-auto flex w-full max-w-[42rem] flex-col items-center gap-lg text-center">
       <div class="flex flex-col gap-sm">

@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const updated = 'December 19, 2026';
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description="How Toolzimo handles your data: tools run in your browser, files and inputs are never uploaded, no account needed."
+>
+  <article class="mx-auto flex w-full max-w-[48rem] flex-col gap-lg px-md py-2xl text-body-lg text-on-surface-variant sm:px-xl">
+    <header class="flex flex-col gap-xs">
+      <h1 class="text-headline-sm text-on-surface sm:text-headline-lg">Privacy Policy</h1>
+      <p class="text-label-md text-outline">Last updated: {updated}</p>
+    </header>
+
+    <section class="flex flex-col gap-sm">
+      <h2 class="text-headline-md text-on-surface">Your data stays in your browser</h2>
+      <p>
+        Toolzimo tools run on your own device. The times, dates and files you enter are processed by your browser
+        and are never uploaded to our servers. There is no account and no signup.
+      </p>
+    </section>
+
+    <section class="flex flex-col gap-sm">
+      <h2 class="text-headline-md text-on-surface">What is stored on your device</h2>
+      <p>
+        We save one setting in your browser's local storage: your light or dark theme choice. You can clear it at any
+        time by clearing your browser data.
+      </p>
+    </section>
+
+    <section class="flex flex-col gap-sm">
+      <h2 class="text-headline-md text-on-surface">Hosting</h2>
+      <p>
+        The site is hosted by Vercel. Like any web host, Vercel may process basic technical data such as your IP
+        address to deliver pages and protect the site from abuse.
+      </p>
+    </section>
+
+    <section class="flex flex-col gap-sm">
+      <h2 class="text-headline-md text-on-surface">Changes</h2>
+      <p>
+        If we add analytics or advertising in the future, we will update this page before doing so and describe what
+        is collected.
+      </p>
+    </section>
+  </article>
+</BaseLayout>

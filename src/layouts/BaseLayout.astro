@@ -9,9 +9,11 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
+  image?: string;
+  noindex?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, image, noindex } = Astro.props;
 ---
 
 <!doctype html>
@@ -22,7 +24,8 @@ const { title, description } = Astro.props;
     <ThemeScript />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <SEO title={title} description={description} />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <SEO title={title} description={description} image={image} noindex={noindex} />
     <slot name="head" />
   </head>
   <body class="flex min-h-screen flex-col">

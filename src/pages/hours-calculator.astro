@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ToolGrid from '../components/ToolGrid.astro';
 import Icon from '../components/Icon.astro';
+import JsonLd from '../components/JsonLd.astro';
 import HoursCalculator from '../components/hours/HoursCalculator';
 
 const title = 'Hours Calculator: Add Shifts, Breaks and Decimal Hours';
@@ -44,7 +45,6 @@ const faqs = [
 ];
 
 const faqSchema = {
-  '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: faqs.map((f) => ({
     '@type': 'Question',
@@ -52,10 +52,23 @@ const faqSchema = {
     acceptedAnswer: { '@type': 'Answer', text: f.a },
   })),
 };
+
+// Tells Google this page is a free web app, not just an article.
+const appSchema = {
+  '@type': 'WebApplication',
+  name: 'Hours Calculator',
+  url: new URL('/hours-calculator', Astro.site).href,
+  description,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any',
+  browserRequirements: 'Requires JavaScript',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
 ---
 
 <BaseLayout title={title} description={description}>
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <JsonLd slot="head" data={appSchema} />
+  <JsonLd slot="head" data={faqSchema} />
 
   <div class="mx-auto flex w-full max-w-4xl flex-col gap-2xl px-md py-xl sm:gap-3xl sm:px-xl sm:py-2xl">
     <section class="flex flex-col gap-lg">

@@ -1,0 +1,11 @@
+---
+// Structured data (JSON-LD): a machine-readable summary of the page for Google.
+// It can unlock rich results, like FAQ answers or app info, in search.
+interface Props {
+  data: Record<string, unknown>;
+}
+
+const { data } = Astro.props;
+---
+
+<script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...data })} />
