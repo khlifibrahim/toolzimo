@@ -5,6 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ThemeScript from '../components/ThemeScript.astro';
 import Analytics from '../components/Analytics.astro';
+import AnalyticsNoscript from '../components/AnalyticsNoscript.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -31,6 +32,7 @@ const { title, description, image, noindex } = Astro.props;
     <slot name="head" />
   </head>
   <body class="flex min-h-screen flex-col">
+    <AnalyticsNoscript />
     <Header />
     <main class="flex-1">
       <slot />
