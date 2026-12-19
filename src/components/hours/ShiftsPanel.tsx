@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { formatDuration, parseClock, shiftMinutes, type Shift } from '../../lib/time';
 import { toWholeNumber } from './fields';
-import { Icon } from './Icon';
+import { Icon } from '../ui/Icon';
 import { ResultBox } from './ResultBox';
 
 /** What the user typed for one shift (strings, because inputs give strings). */

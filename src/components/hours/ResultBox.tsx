@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { formatDuration, toDecimalHours } from '../../lib/time';
-import { Icon } from './Icon';
+import { Icon } from '../ui/Icon';
 
 interface ResultBoxProps {
   label: string;

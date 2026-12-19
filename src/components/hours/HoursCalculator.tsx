@@ -1,6 +1,7 @@
 // The Hours Calculator island. Astro renders it to HTML at build time,
 // then `client:load` makes it interactive in the browser.
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useState } from 'react';
+import { Tabs } from '../ui/Tabs';
 import { combineDurations, minutesBetween, parseClock, shiftMinutes, toMinutes } from '../../lib/time';
 import { NumberField, TimeField } from './fields';
 import { ResultBox } from './ResultBox';
@@ -17,63 +18,15 @@ type ModeId = (typeof MODES)[number]['id'];
 
 export default function HoursCalculator() {
   const [mode, setMode] = useState<ModeId>('shifts');
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-
-  // Keyboard support for tabs (WAI-ARIA pattern): arrow keys move between tabs.
-  function onTabKeyDown(event: KeyboardEvent, index: number) {
-    const keys: Record<string, number> = {
-      ArrowRight: index + 1,
-      ArrowLeft: index - 1,
-      Home: 0,
-      End: MODES.length - 1,
-    };
-    if (!(event.key in keys)) return;
-    event.preventDefault();
-    const next = (keys[event.key] + MODES.length) % MODES.length;
-    setMode(MODES[next].id);
-    tabRefs.current[next]?.focus();
-  }
 
   return (
     <article className="card flex flex-col gap-lg p-md sm:p-xl">
-      <div
-        role="tablist"
-        aria-label="Hours calculation modes"
-        className="grid grid-cols-2 gap-xs rounded-md bg-surface-container p-xs sm:grid-cols-4"
-      >
-        {MODES.map((m, index) => {
-          const selected = m.id === mode;
-          return (
-            <button
-              key={m.id}
-              ref={(el) => {
-                tabRefs.current[index] = el;
-              }}
-              role="tab"
-              id={`tab-${m.id}`}
-              aria-selected={selected}
-              aria-controls={`panel-${m.id}`}
-              tabIndex={selected ? 0 : -1}
-              onClick={() => setMode(m.id)}
-              onKeyDown={(e) => onTabKeyDown(e, index)}
-              className={`min-h-11 cursor-pointer rounded-sm px-sm py-sm text-center text-label-md transition-colors duration-150 ${
-                selected
-                  ? 'bg-surface-lowest text-primary shadow-sm dark:bg-surface-low'
-                  : 'text-on-surface-variant hover:text-on-surface'
-              }`}
-            >
-              {m.label}
-            </button>
-          );
-        })}
-      </div>
-
-      <div role="tabpanel" id={`panel-${mode}`} aria-labelledby={`tab-${mode}`}>
+      <Tabs label="Hours calculation modes" tabs={MODES} selected={mode} onSelect={setMode}>
         {mode === 'shifts' && <ShiftsPanel />}
         {mode === 'between' && <BetweenPanel />}
         {mode === 'breaks' && <BreaksPanel />}
         {mode === 'add' && <AddSubtractPanel />}
-      </div>
+      </Tabs>
     </article>
   );
 }

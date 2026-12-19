@@ -33,7 +33,7 @@ export const tools: Tool[] = [
     description: 'Convert dates between Hijri and Gregorian calendars instantly.',
     icon: 'calendarMonth',
     keywords: 'date islamic gregorian calendar',
-    available: false,
+    available: true,
   },
   {
     slug: 'image-to-pdf',

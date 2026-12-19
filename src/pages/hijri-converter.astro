@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ToolGrid from '../components/ToolGrid.astro';
+import Icon from '../components/Icon.astro';
+import JsonLd from '../components/JsonLd.astro';
+import HijriConverter from '../components/hijri/HijriConverter';
+
+const title = "Hijri Date Converter: Today's Hijri Date, Gregorian to Hijri";
+const description =
+  "Free Hijri converter. See today's Hijri date in English and Arabic, convert Gregorian to Hijri and Hijri to Gregorian with the Umm al-Qura calendar. No signup.";
+
+const steps = [
+  {
+    title: 'Pick a direction',
+    text: 'Choose Gregorian to Hijri to find the Islamic date of a day, or Hijri to Gregorian to find when a Hijri date falls.',
+  },
+  {
+    title: 'Enter the date',
+    text: 'Pick a Gregorian date in the calendar, or choose the Hijri day, month and year. The result updates instantly.',
+  },
+  {
+    title: 'Adjust if needed',
+    text: 'If your country follows local moon sighting and is one day ahead or behind, use the ±1 day adjustment.',
+  },
+];
+
+const faqs = [
+  {
+    q: "What is today's Hijri date?",
+    a: "Today's Hijri date is shown at the top of this page in English and Arabic. It updates automatically every day, based on your device's date.",
+  },
+  {
+    q: 'Which Hijri calendar does this converter use?',
+    a: 'It uses the Umm al-Qura calendar, the official Hijri calendar of Saudi Arabia. It is calculated from astronomical data, so dates are known in advance.',
+  },
+  {
+    q: 'Why is my country one day different?',
+    a: 'Many countries, such as Morocco, start each month after the new moon is seen locally. That can differ by one day from Umm al-Qura. Use the ±1 day adjustment to match your local calendar.',
+  },
+  {
+    q: 'How many days are in a Hijri month and year?',
+    a: 'A Hijri month has 29 or 30 days, following the moon. A Hijri year has 12 months and 354 or 355 days, about 11 days shorter than a Gregorian year.',
+  },
+  {
+    q: 'Which dates can I convert?',
+    a: 'Hijri years 1300 to 1600 AH, which is about 1883 to 2174 in the Gregorian calendar.',
+  },
+];
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const appSchema = {
+  '@type': 'WebApplication',
+  name: 'Hijri Date Converter',
+  url: new URL('/hijri-converter', Astro.site).href,
+  description,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any',
+  browserRequirements: 'Requires JavaScript',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+---
+
+<BaseLayout title={title} description={description}>
+  <JsonLd slot="head" data={appSchema} />
+  <JsonLd slot="head" data={faqSchema} />
+
+  <div class="mx-auto flex w-full max-w-4xl flex-col gap-2xl px-md py-xl sm:gap-3xl sm:px-xl sm:py-2xl">
+    <section class="flex flex-col gap-lg">
+      <div class="flex flex-col gap-xs">
+        <h1 class="text-headline-sm text-on-surface sm:text-headline-lg">Hijri Date Converter</h1>
+        <p class="text-body-lg text-pretty text-on-surface-variant">
+          See today's Hijri date and convert between the Gregorian and Hijri (Islamic) calendars.
+        </p>
+      </div>
+      <HijriConverter client:load />
+    </section>
+
+    <section aria-labelledby="how-to-heading" class="flex flex-col gap-md">
+      <h2 id="how-to-heading" class="text-headline-md text-on-surface">How to use</h2>
+      <ol class="grid grid-cols-1 items-stretch gap-md sm:grid-cols-3">
+        {
+          steps.map((step, i) => (
+            <li class="flex h-full flex-col gap-xs rounded-md border border-outline-variant bg-surface-low p-md sm:p-lg">
+              <span class="text-label-md text-primary">Step {i + 1}</span>
+              <h3 class="text-title-md text-on-surface">{step.title}</h3>
+              <p class="text-body-md text-on-surface-variant">{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section aria-labelledby="faq-heading" class="flex flex-col gap-md">
+      <h2 id="faq-heading" class="text-headline-md text-on-surface">Frequently asked questions</h2>
+      <div class="flex flex-col gap-sm">
+        {
+          faqs.map((faq, i) => (
+            <details class="card group overflow-hidden shadow-none" open={i === 0}>
+              <summary class="flex min-h-13 cursor-pointer list-none items-center justify-between gap-md p-md select-none hover:bg-surface-low dark:hover:bg-surface-container [&::-webkit-details-marker]:hidden">
+                <span class="text-title-md text-on-surface">{faq.q}</span>
+                <Icon
+                  name="expandMore"
+                  class="text-on-surface-variant transition-transform duration-150 group-open:rotate-180"
+                />
+              </summary>
+              <div class="border-t border-outline-variant px-md pt-xs pb-md">
+                <p class="pt-sm text-body-md text-on-surface-variant">{faq.a}</p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <ToolGrid heading="Other tools" exclude="hijri-converter" />
+  </div>
+</BaseLayout>
