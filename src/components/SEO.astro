@@ -24,6 +24,8 @@ const imageUrl = new URL(image, Astro.site);
 <link rel="canonical" href={canonical} />
 {noindex && <meta name="robots" content="noindex" />}
 <meta name="theme-color" content="#4F46E5" />
+<!-- Proves to Google Search Console that we own the site. Keep it, or verification is lost. -->
+<meta name="google-site-verification" content="hXBSXs8CywbbMoDwjiTrC3t2SGm7KG1V0VHMvOpGXCs" />
 
 <!-- Open Graph: how the link looks when shared on WhatsApp, Facebook, LinkedIn... -->
 <meta property="og:type" content="website" />
