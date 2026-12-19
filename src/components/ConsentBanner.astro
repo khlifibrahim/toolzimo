@@ -1,0 +1,61 @@
+---
+// Small cookie banner. Hidden by default; the script shows it only when the
+// visitor has not chosen yet. The "Cookie settings" footer link reopens it.
+---
+
+<div
+  id="consent-banner"
+  role="region"
+  aria-label="Cookie consent"
+  hidden
+  class="fixed inset-x-md bottom-md z-40 mx-auto max-w-[40rem] rounded-md border border-outline-variant bg-surface-lowest p-md shadow-lg sm:p-lg dark:bg-surface-low"
+>
+  <p class="text-body-md text-on-surface-variant">
+    We use Google Analytics cookies to count visits and improve our tools, only if you agree. Your tool data never
+    leaves your browser. <a href="/privacy" class="text-primary underline">Privacy policy</a>
+  </p>
+  <div class="mt-md flex gap-sm">
+    <button type="button" id="consent-accept" class="btn-primary flex-1 sm:flex-none">Accept</button>
+    <button type="button" id="consent-reject" class="btn-secondary flex-1 sm:flex-none">Reject</button>
+  </div>
+</div>
+
+<script>
+  const KEY = 'toolzimo-consent';
+  const banner = document.getElementById('consent-banner');
+
+  function choice(): string | null {
+    try {
+      return localStorage.getItem(KEY);
+    } catch {
+      return null;
+    }
+  }
+
+  function save(value: 'granted' | 'denied') {
+    try {
+      localStorage.setItem(KEY, value);
+    } catch {
+      // Storage blocked: the choice applies to this page only.
+    }
+    if (banner) banner.hidden = true;
+  }
+
+  if (banner && !choice()) banner.hidden = false;
+
+  document.getElementById('consent-accept')?.addEventListener('click', () => {
+    save('granted');
+    window.toolzimoLoadAnalytics?.();
+  });
+
+  document.getElementById('consent-reject')?.addEventListener('click', () => {
+    const wasGranted = choice() === 'granted';
+    save('denied');
+    // If analytics was already running, reload so it stops.
+    if (wasGranted) location.reload();
+  });
+
+  document.getElementById('cookie-settings')?.addEventListener('click', () => {
+    if (banner) banner.hidden = false;
+  });
+</script>
