@@ -13,8 +13,8 @@ const iconButton =
     <a href="/" class="rounded-sm" aria-label="Toolzimo home"><Logo /></a>
 
     <div class="flex items-center gap-lg">
-      <!-- Desktop nav: hidden on small screens -->
-      <nav aria-label="Primary" class="hidden items-center gap-lg sm:flex">
+      <!-- Desktop nav: shown from 1024px; smaller screens use the menu button -->
+      <nav aria-label="Primary" class="hidden items-center gap-lg lg:flex">
         {
           availableTools.map((tool) => (
             <a
@@ -42,7 +42,7 @@ const iconButton =
           aria-label="Open navigation menu"
           aria-expanded="false"
           aria-controls="mobile-nav"
-          class:list={[iconButton, 'sm:hidden']}
+          class:list={[iconButton, 'lg:hidden']}
         >
           <span class="menu-open"><Icon name="menu" size={22} /></span>
           <span class="menu-close hidden"><Icon name="close" size={22} /></span>
@@ -52,7 +52,7 @@ const iconButton =
   </div>
 
   <!-- Mobile drawer -->
-  <nav id="mobile-nav" aria-label="Primary" hidden class="border-t border-outline-variant sm:hidden">
+  <nav id="mobile-nav" aria-label="Primary" hidden class="border-t border-outline-variant lg:hidden">
     <ul class="flex flex-col px-md py-sm">
       {
         [...availableTools.map((t) => ({ href: `/${t.slug}`, name: t.name })), { href: '/#tools', name: 'All tools' }].map(

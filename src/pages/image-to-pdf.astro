@@ -1,15 +1,12 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ToolGrid from '../components/ToolGrid.astro';
-import Icon from '../components/Icon.astro';
-import JsonLd from '../components/JsonLd.astro';
+import ToolLayout, { type Faq, type Step } from '../layouts/ToolLayout.astro';
 import ImageToPdf from '../components/pdf/ImageToPdf';
 
 const title = 'Image to PDF: Convert JPG and PNG to PDF Online, Free';
 const description =
   'Free image to PDF converter. Combine JPG, PNG and WebP photos into one PDF, reorder pages, pick A4 or Letter. Runs in your browser: your files are never uploaded.';
 
-const steps = [
+const steps: Step[] = [
   {
     title: 'Add your images',
     text: 'Choose photos from your phone or computer, or drag and drop them. JPG, PNG and WebP are supported.',
@@ -24,7 +21,7 @@ const steps = [
   },
 ];
 
-const faqs = [
+const faqs: Faq[] = [
   {
     q: 'Are my images uploaded to a server?',
     a: 'No. The PDF is created inside your browser, on your own device. Your photos are never uploaded, so they stay private.',
@@ -46,80 +43,17 @@ const faqs = [
     a: 'Each page takes the exact size of its image, with no white borders. Choose A4 or Letter instead if you want to print the PDF.',
   },
 ];
-
-const faqSchema = {
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-};
-
-const appSchema = {
-  '@type': 'WebApplication',
-  name: 'Image to PDF Converter',
-  url: new URL('/image-to-pdf', Astro.site).href,
-  description,
-  applicationCategory: 'UtilitiesApplication',
-  operatingSystem: 'Any',
-  browserRequirements: 'Requires JavaScript',
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-};
 ---
 
-<BaseLayout title={title} description={description}>
-  <JsonLd slot="head" data={appSchema} />
-  <JsonLd slot="head" data={faqSchema} />
-
-  <div class="mx-auto flex w-full max-w-4xl flex-col gap-2xl px-md py-xl sm:gap-3xl sm:px-xl sm:py-2xl">
-    <section class="flex flex-col gap-lg">
-      <div class="flex flex-col gap-xs">
-        <h1 class="text-headline-sm text-on-surface sm:text-headline-lg">Image to PDF</h1>
-        <p class="text-body-lg text-pretty text-on-surface-variant">
-          Combine your photos into one PDF. Everything happens in your browser, so your files stay private.
-        </p>
-      </div>
-      <ImageToPdf client:load />
-    </section>
-
-    <section aria-labelledby="how-to-heading" class="flex flex-col gap-md">
-      <h2 id="how-to-heading" class="text-headline-md text-on-surface">How to use</h2>
-      <ol class="grid grid-cols-1 items-stretch gap-md sm:grid-cols-3">
-        {
-          steps.map((step, i) => (
-            <li class="flex h-full flex-col gap-xs rounded-md border border-outline-variant bg-surface-low p-md sm:p-lg">
-              <span class="text-label-md text-primary">Step {i + 1}</span>
-              <h3 class="text-title-md text-on-surface">{step.title}</h3>
-              <p class="text-body-md text-on-surface-variant">{step.text}</p>
-            </li>
-          ))
-        }
-      </ol>
-    </section>
-
-    <section aria-labelledby="faq-heading" class="flex flex-col gap-md">
-      <h2 id="faq-heading" class="text-headline-md text-on-surface">Frequently asked questions</h2>
-      <div class="flex flex-col gap-sm">
-        {
-          faqs.map((faq, i) => (
-            <details class="card group overflow-hidden shadow-none" open={i === 0}>
-              <summary class="flex min-h-13 cursor-pointer list-none items-center justify-between gap-md p-md select-none hover:bg-surface-low dark:hover:bg-surface-container [&::-webkit-details-marker]:hidden">
-                <span class="text-title-md text-on-surface">{faq.q}</span>
-                <Icon
-                  name="expandMore"
-                  class="text-on-surface-variant transition-transform duration-150 group-open:rotate-180"
-                />
-              </summary>
-              <div class="border-t border-outline-variant px-md pt-xs pb-md">
-                <p class="pt-sm text-body-md text-on-surface-variant">{faq.a}</p>
-              </div>
-            </details>
-          ))
-        }
-      </div>
-    </section>
-
-    <ToolGrid heading="Other tools" exclude="image-to-pdf" />
-  </div>
-</BaseLayout>
+<ToolLayout
+  slug="image-to-pdf"
+  title={title}
+  description={description}
+  heading="Image to PDF"
+  intro={'Combine your photos into one PDF. Everything happens in your browser, so your files stay private.'}
+  appName="Image to PDF Converter"
+  steps={steps}
+  faqs={faqs}
+>
+  <ImageToPdf client:load />
+</ToolLayout>

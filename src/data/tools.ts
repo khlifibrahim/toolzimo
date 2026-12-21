@@ -43,6 +43,14 @@ export const tools: Tool[] = [
     keywords: 'jpg png photo converter document',
     available: true,
   },
+  {
+    slug: 'merge-pdf',
+    name: 'Merge PDF',
+    description: 'Combine several PDF files into one, in the order you want.',
+    icon: 'merge',
+    keywords: 'combine join pdf files document',
+    available: true,
+  },
 ];
 
 export const availableTools = tools.filter((tool) => tool.available);

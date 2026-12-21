@@ -1,5 +1,7 @@
-// A grid of thumbnails that can be reordered by drag and drop (mouse, touch
-// and keyboard), using dnd-kit. The parent owns the order; we only report moves.
+// A grid of cards that can be reordered by drag and drop (mouse, touch and
+// keyboard), using dnd-kit. The parent owns the order; we only report moves.
+// It is generic: each tool decides what the card's preview looks like with
+// the `renderPreview` prop (a "render prop").
 import {
   DndContext,
   KeyboardSensor,
@@ -18,22 +20,32 @@ import {
   useSortable,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
+import type { ReactNode } from 'react';
 import { Icon } from '../ui/Icon';
 
-export interface ImageItem {
+/** The minimum every card needs: a stable id and a name to show. */
+export interface SortableItem {
   id: string;
   name: string;
-  /** Object URL for the preview <img> */
-  url: string;
 }
 
-interface SortableListProps {
-  items: ImageItem[];
-  onChange: (items: ImageItem[]) => void;
+interface SortableListProps<T extends SortableItem> {
+  items: T[];
+  onChange: (items: T[]) => void;
   onRemove: (id: string) => void;
+  /** What to draw in the card's top area (also the drag handle) */
+  renderPreview: (item: T, index: number) => ReactNode;
+  /** Word used in labels, e.g. "page" or "file" */
+  noun?: string;
 }
 
-export function SortableList({ items, onChange, onRemove }: SortableListProps) {
+export function SortableList<T extends SortableItem>({
+  items,
+  onChange,
+  onRemove,
+  renderPreview,
+  noun = 'page',
+}: SortableListProps<T>) {
   const sensors = useSensors(
     // A small move is needed before dragging starts, so taps on buttons still work.
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
@@ -65,9 +77,12 @@ export function SortableList({ items, onChange, onRemove }: SortableListProps) {
               item={item}
               index={index}
               total={items.length}
+              noun={noun}
               onMove={(by) => move(index, by)}
               onRemove={() => onRemove(item.id)}
-            />
+            >
+              {renderPreview(item, index)}
+            </SortableThumb>
           ))}
         </ol>
       </SortableContext>
@@ -76,17 +91,19 @@ export function SortableList({ items, onChange, onRemove }: SortableListProps) {
 }
 
 interface ThumbProps {
-  item: ImageItem;
+  item: SortableItem;
   index: number;
   total: number;
+  noun: string;
   onMove: (by: number) => void;
   onRemove: () => void;
+  children: ReactNode;
 }
 
 const smallButton =
   'inline-flex size-9 cursor-pointer items-center justify-center rounded-sm text-on-surface-variant hover:bg-surface-high hover:text-on-surface disabled:cursor-not-allowed disabled:opacity-30';
 
-function SortableThumb({ item, index, total, onMove, onRemove }: ThumbProps) {
+function SortableThumb({ item, index, total, noun, onMove, onRemove, children }: ThumbProps) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: item.id });
   const n = index + 1;
 
@@ -102,26 +119,30 @@ function SortableThumb({ item, index, total, onMove, onRemove }: ThumbProps) {
       <div
         {...attributes}
         {...listeners}
-        aria-label={`Page ${n}: ${item.name}. Press space to pick up and use arrow keys to move.`}
+        aria-label={`${capitalize(noun)} ${n}: ${item.name}. Press space to pick up and use arrow keys to move.`}
         className="relative aspect-[3/4] cursor-grab touch-manipulation bg-surface-container active:cursor-grabbing"
       >
-        <img src={item.url} alt="" className="absolute inset-0 size-full object-contain" draggable={false} />
+        {children}
         <span className="absolute top-xs left-xs rounded-sm bg-primary px-sm text-label-md text-on-primary">{n}</span>
       </div>
       <div className="flex items-center justify-between gap-xs px-xs py-xs">
-        <button type="button" onClick={() => onMove(-1)} disabled={index === 0} aria-label={`Move page ${n} earlier`} className={smallButton}>
+        <button type="button" onClick={() => onMove(-1)} disabled={index === 0} aria-label={`Move ${noun} ${n} earlier`} className={smallButton}>
           <Icon name="chevronLeft" />
         </button>
         <span className="min-w-0 flex-1 truncate text-center text-label-md text-on-surface-variant" title={item.name}>
           {item.name}
         </span>
-        <button type="button" onClick={() => onMove(1)} disabled={index === total - 1} aria-label={`Move page ${n} later`} className={smallButton}>
+        <button type="button" onClick={() => onMove(1)} disabled={index === total - 1} aria-label={`Move ${noun} ${n} later`} className={smallButton}>
           <Icon name="chevronRight" />
         </button>
-        <button type="button" onClick={onRemove} aria-label={`Remove page ${n}`} className={`${smallButton} hover:text-error`}>
+        <button type="button" onClick={onRemove} aria-label={`Remove ${noun} ${n}`} className={`${smallButton} hover:text-error`}>
           <Icon name="close" size={18} />
         </button>
       </div>
     </li>
   );
+}
+
+function capitalize(word: string) {
+  return word.charAt(0).toUpperCase() + word.slice(1);
 }

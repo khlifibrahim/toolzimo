@@ -1,10 +1,16 @@
 // The Image to PDF island: pick images, reorder them, choose options, download.
 // Nothing is uploaded: files are read and turned into a PDF in the browser.
-import { useEffect, useRef, useState, type ChangeEvent, type DragEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { downloadBytes, isAcceptedImage, prepareImage } from '../../lib/imageLoad';
 import { createPdf, type Margin, type Orientation, type PageSize, type PdfOptions } from '../../lib/imageToPdf';
 import { Icon } from '../ui/Icon';
-import { SortableList, type ImageItem } from './SortableList';
+import { DropZone } from './DropZone';
+import { SortableList, type SortableItem } from './SortableList';
+
+interface ImageItem extends SortableItem {
+  /** Object URL for the preview <img> */
+  url: string;
+}
 
 type Status = { kind: 'idle' } | { kind: 'working'; done: number } | { kind: 'error'; message: string };
 
@@ -12,9 +18,7 @@ export default function ImageToPdf() {
   const [items, setItems] = useState<ImageItem[]>([]);
   const [options, setOptions] = useState<PdfOptions>({ pageSize: 'a4', orientation: 'auto', margin: 'small' });
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
-  const [dragOver, setDragOver] = useState(false);
   const files = useRef(new Map<string, File>()); // id -> File (not needed for rendering)
-  const inputRef = useRef<HTMLInputElement>(null);
 
   // Free the preview URLs when the component goes away.
   const itemsRef = useRef(items);
@@ -23,7 +27,7 @@ export default function ImageToPdf() {
   }, [items]);
   useEffect(() => () => itemsRef.current.forEach((i) => URL.revokeObjectURL(i.url)), []);
 
-  function addFiles(list: FileList | File[]) {
+  function addFiles(list: File[]) {
     const accepted = Array.from(list).filter(isAcceptedImage);
     const skipped = Array.from(list).length - accepted.length;
     const newItems = accepted.map((file) => {
@@ -75,45 +79,17 @@ export default function ImageToPdf() {
     }
   }
 
-  function onDrop(event: DragEvent) {
-    event.preventDefault();
-    setDragOver(false);
-    if (event.dataTransfer.files.length) addFiles(event.dataTransfer.files);
-  }
-
   const working = status.kind === 'working';
 
   return (
     <article className="card flex flex-col gap-lg p-md sm:p-xl">
-      {/* Drop zone: a <label> so a click or tap opens the file picker */}
-      <label
-        onDragOver={(e) => {
-          e.preventDefault();
-          setDragOver(true);
-        }}
-        onDragLeave={() => setDragOver(false)}
-        onDrop={onDrop}
-        className={`flex cursor-pointer flex-col items-center justify-center gap-sm rounded-md border-2 border-dashed px-md text-center transition-colors duration-150 ${
-          items.length ? 'py-lg' : 'py-2xl'
-        } ${dragOver ? 'border-primary bg-primary-container' : 'border-outline-variant bg-surface-low hover:border-primary dark:bg-surface-container'}`}
-      >
-        <span className="flex size-12 items-center justify-center rounded-full bg-primary-container text-on-primary-container">
-          <Icon name="upload" size={26} />
-        </span>
-        <span className="text-title-md text-on-surface">{items.length ? 'Add more images' : 'Choose images or drop them here'}</span>
-        <span className="text-body-md text-on-surface-variant">JPG, PNG, WebP. Your files never leave your device.</span>
-        <input
-          ref={inputRef}
-          type="file"
-          accept="image/*"
-          multiple
-          className="sr-only"
-          onChange={(e: ChangeEvent<HTMLInputElement>) => {
-            if (e.target.files?.length) addFiles(e.target.files);
-            e.target.value = ''; // allow picking the same file again
-          }}
-        />
-      </label>
+      <DropZone
+        accept="image/*"
+        title={items.length ? 'Add more images' : 'Choose images or drop them here'}
+        hint="JPG, PNG, WebP. Your files never leave your device."
+        compact={items.length > 0}
+        onFiles={addFiles}
+      />
 
       {items.length > 0 && (
         <>
@@ -127,7 +103,14 @@ export default function ImageToPdf() {
             </button>
           </div>
 
-          <SortableList items={items} onChange={setItems} onRemove={remove} />
+          <SortableList
+            items={items}
+            onChange={setItems}
+            onRemove={remove}
+            renderPreview={(item) => (
+              <img src={item.url} alt="" className="absolute inset-0 size-full object-contain" draggable={false} />
+            )}
+          />
 
           <div className="grid grid-cols-1 gap-sm sm:grid-cols-3 sm:gap-md">
             <OptionSelect

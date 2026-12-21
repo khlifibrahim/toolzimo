@@ -1,0 +1,110 @@
+---
+// Shared page template for every tool: H1 + intro, the tool itself (the slot),
+// "How to use", FAQ, other tools, and the structured data for Google.
+// Each tool page only passes its own text, so all tool pages stay consistent.
+import BaseLayout from './BaseLayout.astro';
+import ToolGrid from '../components/ToolGrid.astro';
+import Icon from '../components/Icon.astro';
+import JsonLd from '../components/JsonLd.astro';
+
+export interface Step {
+  title: string;
+  text: string;
+}
+
+export interface Faq {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  slug: string;
+  /** <title> and meta description, written for Google */
+  title: string;
+  description: string;
+  /** Visible H1 and the sentence under it */
+  heading: string;
+  intro: string;
+  /** Name used in the WebApplication structured data */
+  appName: string;
+  steps: Step[];
+  faqs: Faq[];
+}
+
+const { slug, title, description, heading, intro, appName, steps, faqs } = Astro.props;
+
+const appSchema = {
+  '@type': 'WebApplication',
+  name: appName,
+  url: new URL(`/${slug}`, Astro.site).href,
+  description,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any',
+  browserRequirements: 'Requires JavaScript',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+
+// One list feeds both the visible FAQ and the FAQ structured data.
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout title={title} description={description}>
+  <JsonLd slot="head" data={appSchema} />
+  <JsonLd slot="head" data={faqSchema} />
+
+  <div class="mx-auto flex w-full max-w-4xl flex-col gap-2xl px-md py-xl sm:gap-3xl sm:px-xl sm:py-2xl">
+    <section class="flex flex-col gap-lg">
+      <div class="flex flex-col gap-xs">
+        <h1 class="text-headline-sm text-on-surface sm:text-headline-lg">{heading}</h1>
+        <p class="text-body-lg text-pretty text-on-surface-variant">{intro}</p>
+      </div>
+      <slot />
+    </section>
+
+    <section aria-labelledby="how-to-heading" class="flex flex-col gap-md">
+      <h2 id="how-to-heading" class="text-headline-md text-on-surface">How to use</h2>
+      <ol class="grid grid-cols-1 items-stretch gap-md sm:grid-cols-3">
+        {
+          steps.map((step, i) => (
+            <li class="flex h-full flex-col gap-xs rounded-md border border-outline-variant bg-surface-low p-md sm:p-lg">
+              <span class="text-label-md text-primary">Step {i + 1}</span>
+              <h3 class="text-title-md text-on-surface">{step.title}</h3>
+              <p class="text-body-md text-on-surface-variant">{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section aria-labelledby="faq-heading" class="flex flex-col gap-md">
+      <h2 id="faq-heading" class="text-headline-md text-on-surface">Frequently asked questions</h2>
+      <div class="flex flex-col gap-sm">
+        {
+          faqs.map((faq, i) => (
+            <details class="card group overflow-hidden shadow-none" open={i === 0}>
+              <summary class="flex min-h-13 cursor-pointer list-none items-center justify-between gap-md p-md select-none hover:bg-surface-low dark:hover:bg-surface-container [&::-webkit-details-marker]:hidden">
+                <span class="text-title-md text-on-surface">{faq.q}</span>
+                <Icon
+                  name="expandMore"
+                  class="text-on-surface-variant transition-transform duration-150 group-open:rotate-180"
+                />
+              </summary>
+              <div class="border-t border-outline-variant px-md pt-xs pb-md">
+                <p class="pt-sm text-body-md text-on-surface-variant">{faq.a}</p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <ToolGrid heading="Other tools" exclude={slug} />
+  </div>
+</BaseLayout>

@@ -1,0 +1,55 @@
+---
+import ToolLayout, { type Faq, type Step } from '../layouts/ToolLayout.astro';
+import MergePdf from '../components/pdf/MergePdf';
+
+const title = 'Merge PDF: Combine PDF Files Online, Free and Private';
+const description =
+  'Free Merge PDF tool. Combine several PDF files into one and choose the order. Runs in your browser: your files are never uploaded. No signup.';
+
+const steps: Step[] = [
+  {
+    title: 'Add your PDFs',
+    text: 'Choose two or more PDF files, or drag and drop them. Each card shows the number of pages and the file size.',
+  },
+  {
+    title: 'Put them in order',
+    text: 'Drag the cards, or use the arrows, to set the order. Pages are kept in their original order inside each file.',
+  },
+  {
+    title: 'Merge and download',
+    text: 'Click Merge PDF. One file with all the pages downloads right away.',
+  },
+];
+
+const faqs: Faq[] = [
+  {
+    q: 'Are my PDF files uploaded?',
+    a: 'No. The files are merged inside your browser, on your own device. Nothing is sent to a server, so confidential documents stay private.',
+  },
+  {
+    q: 'Can I merge password-protected PDFs?',
+    a: 'Not yet. A locked PDF is detected and you get a message. Open it with its password and save an unlocked copy first, then merge that copy.',
+  },
+  {
+    q: 'Is there a limit on files or size?',
+    a: 'There is no fixed limit. Because everything runs on your device, very large files depend on your phone or computer memory. Typical documents merge in a second.',
+  },
+  {
+    q: 'Does merging reduce the quality?',
+    a: 'No. Pages are copied exactly as they are, with their text, fonts and images. Nothing is re-compressed.',
+  },
+];
+---
+
+<ToolLayout
+  slug="merge-pdf"
+  title={title}
+  description={description}
+  heading="Merge PDF"
+  intro="Combine several PDF files into one, in the order you want. Your files never leave your device."
+  appName="Merge PDF"
+  steps={steps}
+  faqs={faqs}
+>
+  <MergePdf client:load />
+</ToolLayout>
