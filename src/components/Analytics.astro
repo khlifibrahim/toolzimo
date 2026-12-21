@@ -1,19 +1,15 @@
 ---
-// Google Tag Manager (GTM). GTM is a "container": it loads the tags you set up
-// in the GTM dashboard (GA4 today, maybe ads or pixels later) without code changes.
-// The GA4 tag itself (G-JHHNYSR2DC) is configured inside GTM, not here.
-export const GTM_ID = 'GTM-KBSR59JH';
+// Google Analytics 4. Loads on every page for every visitor.
+// `async` means it downloads in the background and never blocks the page.
+const GA_ID = 'G-JHHNYSR2DC';
 ---
 
-<script is:inline define:vars={{ GTM_ID }}>
-  (function (w, d, s, l, i) {
-    w[l] = w[l] || [];
-    w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-    var f = d.getElementsByTagName(s)[0],
-      j = d.createElement(s),
-      dl = l != 'dataLayer' ? '&l=' + l : '';
-    j.async = true;
-    j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-    f.parentNode.insertBefore(j, f);
-  })(window, document, 'script', 'dataLayer', GTM_ID);
+<script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
+<script is:inline define:vars={{ GA_ID }}>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+  gtag('js', new Date());
+  gtag('config', GA_ID);
 </script>
