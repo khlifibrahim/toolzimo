@@ -38,10 +38,10 @@ export const tools: Tool[] = [
   {
     slug: 'image-to-pdf',
     name: 'Image to PDF',
-    description: 'Combine JPG and PNG images into a single clean PDF.',
+    description: 'Combine JPG, PNG and WebP images into one PDF, privately in your browser.',
     icon: 'pictureAsPdf',
     keywords: 'jpg png photo converter document',
-    available: false,
+    available: true,
   },
 ];
 
