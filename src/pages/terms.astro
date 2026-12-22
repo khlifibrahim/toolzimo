@@ -1,0 +1,87 @@
+---
+import TextPageLayout from '../layouts/TextPageLayout.astro';
+import TextSection from '../components/TextSection.astro';
+
+const link = 'text-primary underline-offset-4 hover:underline';
+---
+
+<TextPageLayout
+  title="Terms of Use"
+  description="The terms for using Toolzimo's free online tools: tools are provided as is, your files stay on your device, and how to use the site fairly."
+  heading="Terms of Use"
+  updated="December 22, 2026"
+>
+  <TextSection title="Using Toolzimo">
+    <p>
+      By using toolzimo.vercel.app ("Toolzimo"), you agree to these terms. If you don't agree, please don't use the
+      site.
+    </p>
+  </TextSection>
+
+  <TextSection title="Free tools, provided as they are">
+    <p>
+      Toolzimo is free. The tools are provided "as is" and "as available", without any warranty that they will be
+      error-free, always online or fit for a particular purpose. We may change, pause or remove any tool at any time.
+    </p>
+  </TextSection>
+
+  <TextSection title="Your files and your data">
+    <p>
+      The tools run in your browser, on your own device. We don't receive the files you open or the values you type.
+      You stay responsible for your files: make sure you have the right to use them, and keep a copy of your originals.
+    </p>
+  </TextSection>
+
+  <TextSection title="Check important results">
+    <p>
+      Results are given for convenience. For anything that matters, like your pay or an official date, check them
+      yourself. In particular:
+    </p>
+    <ul class="flex list-disc flex-col gap-xs ps-lg">
+      <li>
+        The Hours Calculator is not payroll or legal advice. Your contract, your payslip and your local labor rules
+        decide what you are paid.
+      </li>
+      <li>
+        The Hijri Converter uses the calculated Umm al-Qura calendar. Countries that follow local moon sighting can be
+        one day ahead or behind.
+      </li>
+    </ul>
+  </TextSection>
+
+  <TextSection title="Fair use">
+    <p>Please don't use Toolzimo to break the law, and don't try to harm, overload or copy the site with automated tools.</p>
+  </TextSection>
+
+  <TextSection title="Our content">
+    <p>The Toolzimo name, logo, design and text belong to Toolzimo. Please don't copy them without permission.</p>
+  </TextSection>
+
+  <TextSection title="Limitation of liability">
+    <p>
+      As far as the law allows, Toolzimo is not liable for any loss or damage that comes from using the site or from not
+      being able to use it. This includes lost data, lost income, and decisions made based on a tool's result.
+    </p>
+  </TextSection>
+
+  <TextSection title="Other services and links">
+    <p>
+      The site is hosted by Vercel and uses Google Analytics to count visits. It may show ads in the future. Their own
+      terms apply to them. See our <a href="/privacy" class={link}>Privacy Policy</a> for what they receive. We are not
+      responsible for the content of other websites we link to.
+    </p>
+  </TextSection>
+
+  <TextSection title="Changes to these terms">
+    <p>
+      We may update these terms. The date at the top shows the latest version. Using the site after a change means you
+      accept the new terms.
+    </p>
+  </TextSection>
+
+  <TextSection title="Questions">
+    <p>
+      Questions about these terms? <a href="/contact" class={link}>Contact us</a>.
+    </p>
+  </TextSection>
+</TextPageLayout>

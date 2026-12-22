@@ -1,61 +1,55 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import TextPageLayout from '../layouts/TextPageLayout.astro';
+import TextSection from '../components/TextSection.astro';
 
-const updated = 'December 19, 2026';
+const link = 'text-primary underline';
 ---
 
-<BaseLayout
+<TextPageLayout
   title="Privacy Policy"
   description="How Toolzimo handles your data: tools run in your browser, files and inputs are never uploaded, no account needed."
+  heading="Privacy Policy"
+  updated="December 22, 2026"
 >
-  <article class="mx-auto flex w-full max-w-[48rem] flex-col gap-lg px-md py-2xl text-body-lg text-on-surface-variant sm:px-xl">
-    <header class="flex flex-col gap-xs">
-      <h1 class="text-headline-sm text-on-surface sm:text-headline-lg">Privacy Policy</h1>
-      <p class="text-label-md text-outline">Last updated: {updated}</p>
-    </header>
+  <TextSection title="Your data stays in your browser">
+    <p>
+      Toolzimo tools run on your own device. The times, dates and files you enter are processed by your browser and are
+      never uploaded to our servers. There is no account and no signup.
+    </p>
+  </TextSection>
 
-    <section class="flex flex-col gap-sm">
-      <h2 class="text-headline-md text-on-surface">Your data stays in your browser</h2>
-      <p>
-        Toolzimo tools run on your own device. The times, dates and files you enter are processed by your browser
-        and are never uploaded to our servers. There is no account and no signup.
-      </p>
-    </section>
+  <TextSection title="Analytics cookies">
+    <p>
+      We use Google Analytics to count visits and see which tools are used. Google Analytics sets cookies and receives
+      data such as the pages you visit, your approximate location and your device type. It never receives what you type
+      into our tools. You can block these cookies in your browser settings or with an ad blocker. See
+      <a href="https://policies.google.com/technologies/partner-sites" class={link}>how Google uses this data</a>.
+    </p>
+  </TextSection>
 
-    <section class="flex flex-col gap-sm">
-      <h2 class="text-headline-md text-on-surface">Analytics cookies</h2>
-      <p>
-        We use Google Analytics to count visits and see which tools are used. Google Analytics sets cookies and
-        receives data such as the pages you visit, your approximate location and your device type. It never receives
-        what you type into our tools. You can block these cookies in your browser settings or with an ad blocker. See
-        <a href="https://policies.google.com/technologies/partner-sites" class="text-primary underline"
-          >how Google uses this data</a
-        >.
-      </p>
-    </section>
+  <TextSection title="What is stored on your device">
+    <p>
+      We save one setting in your browser's local storage: your light or dark theme. You can clear it at any time by
+      clearing your browser data.
+    </p>
+  </TextSection>
 
-    <section class="flex flex-col gap-sm">
-      <h2 class="text-headline-md text-on-surface">What is stored on your device</h2>
-      <p>
-        We save one setting in your browser's local storage: your light or dark theme. You
-        can clear them at any time by clearing your browser data.
-      </p>
-    </section>
+  <TextSection title="Hosting">
+    <p>
+      The site is hosted by Vercel. Like any web host, Vercel may process basic technical data such as your IP address
+      to deliver pages and protect the site from abuse.
+    </p>
+  </TextSection>
 
-    <section class="flex flex-col gap-sm">
-      <h2 class="text-headline-md text-on-surface">Hosting</h2>
-      <p>
-        The site is hosted by Vercel. Like any web host, Vercel may process basic technical data such as your IP
-        address to deliver pages and protect the site from abuse.
-      </p>
-    </section>
+  <TextSection title="Changes">
+    <p>
+      If we add advertising in the future, we will update this page before doing so and describe what is collected.
+    </p>
+  </TextSection>
 
-    <section class="flex flex-col gap-sm">
-      <h2 class="text-headline-md text-on-surface">Changes</h2>
-      <p>
-        If we add advertising in the future, we will update this page before doing so and describe what is
-        collected.
-      </p>
-    </section>
-  </article>
-</BaseLayout>
+  <TextSection title="Contact">
+    <p>
+      Questions about your privacy? <a href="/contact" class={link}>Contact us</a>.
+    </p>
+  </TextSection>
+</TextPageLayout>

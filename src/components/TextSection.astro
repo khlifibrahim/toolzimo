@@ -1,0 +1,13 @@
+---
+// One titled block of a text page: an H2 and its paragraphs or list.
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<section class="flex flex-col gap-sm">
+  <h2 class="text-headline-md text-on-surface">{title}</h2>
+  <slot />
+</section>

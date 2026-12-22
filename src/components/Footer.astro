@@ -1,29 +1,57 @@
 ---
+// Two link groups: the tools (from tools.ts) and the site pages.
 import { availableTools } from '../data/tools';
 import Logo from './Logo.astro';
 
 const year = new Date().getFullYear();
+
+// About, Contact, Privacy and Terms: the pages Google AdSense looks for.
+const sitePages = [
+  { href: '/about', name: 'About' },
+  { href: '/contact', name: 'Contact' },
+  { href: '/privacy', name: 'Privacy' },
+  { href: '/terms', name: 'Terms' },
+];
+
+const linkClass = 'text-body-md text-on-surface-variant hover:text-primary';
 ---
 
 <footer class="border-t border-outline-variant bg-footer">
-  <div
-    class="mx-auto flex max-w-6xl flex-col gap-lg px-md py-xl sm:flex-row sm:items-center sm:justify-between sm:px-xl"
-  >
-    <a href="/" aria-label="Toolzimo home"><Logo small /></a>
+  <div class="mx-auto flex max-w-6xl flex-col gap-xl px-md py-xl sm:px-xl">
+    <div class="flex flex-col gap-xl sm:flex-row sm:justify-between">
+      <div class="flex max-w-[20rem] flex-col gap-sm">
+        <a href="/" aria-label="Toolzimo home"><Logo small /></a>
+        <p class="text-body-md text-on-surface-variant">
+          Fast, free tools that run in your browser. Your files never leave your device.
+        </p>
+      </div>
 
-    <nav aria-label="Footer" class="flex flex-col gap-sm sm:flex-row sm:gap-lg">
-      <span class="label sm:hidden">Tools</span>
-      {
-        availableTools.map((tool) => (
-          <a href={`/${tool.slug}`} class="text-body-md text-on-surface-variant hover:text-primary">
-            {tool.name}
-          </a>
-        ))
-      }
-      <a href="/#tools" class="text-body-md text-on-surface-variant hover:text-primary">All tools</a>
-      <a href="/privacy" class="text-body-md text-on-surface-variant hover:text-primary">Privacy</a>
-    </nav>
+      <div class="grid grid-cols-2 gap-xl sm:flex sm:gap-3xl">
+        <nav aria-label="Tools" class="flex flex-col gap-sm">
+          <span class="label">Tools</span>
+          {
+            availableTools.map((tool) => (
+              <a href={`/${tool.slug}`} class={linkClass}>
+                {tool.name}
+              </a>
+            ))
+          }
+          <a href="/#tools" class={linkClass}>All tools</a>
+        </nav>
 
-    <p class="text-label-md text-outline">© {year} Toolzimo. Fast, free browser tools.</p>
+        <nav aria-label="Toolzimo" class="flex flex-col gap-sm">
+          <span class="label">Toolzimo</span>
+          {
+            sitePages.map((page) => (
+              <a href={page.href} class={linkClass}>
+                {page.name}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </div>
+
+    <p class="text-label-md text-outline">© {year} Toolzimo</p>
   </div>
 </footer>

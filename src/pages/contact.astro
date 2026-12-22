@@ -1,0 +1,30 @@
+---
+import TextPageLayout from '../layouts/TextPageLayout.astro';
+import TextSection from '../components/TextSection.astro';
+import ContactEmail from '../components/ContactEmail.astro';
+---
+
+<TextPageLayout
+  title="Contact Toolzimo"
+  description="Contact Toolzimo to report a problem with a tool, suggest a new tool, or ask a question. Every message is read."
+  heading="Contact"
+  intro="Found a problem, have an idea for a new tool, or a question? Send us an email."
+>
+  <ContactEmail />
+
+  <TextSection title="Reporting a problem">
+    <p>To help us fix it faster, please tell us:</p>
+    <ul class="flex list-disc flex-col gap-xs ps-lg">
+      <li>which tool you used,</li>
+      <li>your device and browser (for example, an Android phone with Chrome),</li>
+      <li>what you did, what you expected, and what happened instead.</li>
+    </ul>
+  </TextSection>
+
+  <TextSection title="Please don't send private documents">
+    <p>
+      Our tools never need your files, so you don't have to send them to report a problem. Describe the issue instead,
+      or share a file without personal information.
+    </p>
+  </TextSection>
+</TextPageLayout>

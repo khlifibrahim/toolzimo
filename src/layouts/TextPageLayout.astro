@@ -1,0 +1,33 @@
+---
+// Shared layout for text pages (About, Contact, Privacy, Terms):
+// a narrow reading column with the H1, an optional "Last updated" date and intro.
+// Each page fills it with <TextSection> blocks, so they all look the same.
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  /** <title> and meta description, written for Google */
+  title: string;
+  description: string;
+  /** Visible H1 */
+  heading: string;
+  /** Shown under the H1, e.g. "December 22, 2026" (legal pages) */
+  updated?: string;
+  /** One sentence under the H1 */
+  intro?: string;
+}
+
+const { title, description, heading, updated, intro } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <article
+    class="mx-auto flex w-full max-w-[48rem] flex-col gap-lg px-md py-2xl text-body-lg text-on-surface-variant sm:px-xl"
+  >
+    <header class="flex flex-col gap-xs">
+      <h1 class="text-headline-sm text-on-surface sm:text-headline-lg">{heading}</h1>
+      {updated && <p class="text-label-md text-outline">Last updated: {updated}</p>}
+      {intro && <p class="mt-xs text-body-lg text-on-surface-variant">{intro}</p>}
+    </header>
+    <slot />
+  </article>
+</BaseLayout>

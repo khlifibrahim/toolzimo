@@ -1,0 +1,55 @@
+---
+// The contact email, kept out of the page's HTML so spam bots that scan pages
+// for "name@domain" don't find it. The HTML only holds the two halves, written
+// backwards; a small script puts the address together in the visitor's browser.
+// This trick is called email obfuscation.
+const user = 'me.brahimkhlifi';
+const domain = 'gmail.com';
+const reversed = (text: string) => text.split('').reverse().join('');
+---
+
+<div
+  class="contact-email flex flex-col gap-sm rounded-md border border-outline-variant bg-surface-lowest p-md sm:flex-row sm:items-center sm:justify-between dark:bg-surface-low"
+  data-u={reversed(user)}
+  data-d={reversed(domain)}
+>
+  <div class="min-w-0">
+    <p class="label">Email</p>
+    <a class="email-link break-all text-title-lg text-primary underline-offset-4 hover:underline" href="/contact" hidden
+    ></a>
+    <noscript>
+      <p class="text-body-md">Turn on JavaScript in your browser to see our email address.</p>
+    </noscript>
+  </div>
+  <button type="button" class="copy-email btn-secondary shrink-0" hidden>Copy email</button>
+</div>
+
+<script>
+  // Runs in the browser once the page loads.
+  const reversed = (text: string) => text.split('').reverse().join('');
+
+  document.querySelectorAll<HTMLElement>('.contact-email').forEach((box) => {
+    const address = `${reversed(box.dataset.u ?? '')}@${reversed(box.dataset.d ?? '')}`;
+    const link = box.querySelector<HTMLAnchorElement>('.email-link');
+    const copy = box.querySelector<HTMLButtonElement>('.copy-email');
+    if (!link || !copy) return;
+
+    link.textContent = address;
+    link.hidden = false;
+    // The subject helps you sort Toolzimo mail in your inbox.
+    link.href = `mailto:${address}?subject=${encodeURIComponent('Toolzimo')}`;
+
+    // The clipboard needs a secure page (https or localhost); hide the button otherwise.
+    if (!navigator.clipboard) return;
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(address);
+        copy.textContent = 'Copied';
+      } catch {
+        copy.textContent = 'Copy failed';
+      }
+      setTimeout(() => (copy.textContent = 'Copy email'), 2000);
+    });
+  });
+</script>

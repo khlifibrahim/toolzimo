@@ -1,0 +1,58 @@
+---
+import TextPageLayout from '../layouts/TextPageLayout.astro';
+import TextSection from '../components/TextSection.astro';
+import { availableTools } from '../data/tools';
+---
+
+<TextPageLayout
+  title="About Toolzimo: Free Online Tools That Run in Your Browser"
+  description="Toolzimo is a growing collection of small, free online tools. They run in your browser, so your files and data stay on your device. No signup."
+  heading="About Toolzimo"
+  intro="Toolzimo is a growing collection of small, free tools. Each one does one everyday job, quickly, right in your browser."
+>
+  <TextSection title="Private by design">
+    <p>
+      Every tool runs on your own device. When you merge a PDF or add up your hours, the work happens inside your
+      browser: your files and the numbers you type are never uploaded to a server. Nobody else sees them, not even us.
+    </p>
+  </TextSection>
+
+  <TextSection title="Simple and fast">
+    <p>
+      No account, no signup, no software to install. Open a tool, use it, and you're done. The pages are built to load
+      in a moment, even on a phone with a slow connection.
+    </p>
+  </TextSection>
+
+  <TextSection title="The tools">
+    <ul class="flex flex-col gap-xs">
+      {
+        availableTools.map((tool) => (
+          <li>
+            <a href={`/${tool.slug}`} class="text-primary underline-offset-4 hover:underline">
+              {tool.name}
+            </a>
+            : {tool.description}
+          </li>
+        ))
+      }
+    </ul>
+    <p>New tools are added regularly.</p>
+  </TextSection>
+
+  <TextSection title="How Toolzimo stays free">
+    <p>
+      Toolzimo is free to use. To cover its costs, the site may show ads in the future. Ads will never see what you
+      type or the files you open in a tool, because that data never leaves your device.
+    </p>
+  </TextSection>
+
+  <TextSection title="Ideas and problems">
+    <p>
+      Is a tool missing, or did something not work as expected? <a
+        href="/contact"
+        class="text-primary underline-offset-4 hover:underline">Contact us</a
+      >. Every message is read, and many tools start from a visitor's idea.
+    </p>
+  </TextSection>
+</TextPageLayout>
