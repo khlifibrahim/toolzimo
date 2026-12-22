@@ -10,10 +10,12 @@ interface DropZoneProps {
   hint: string;
   /** Smaller padding once files have been added */
   compact?: boolean;
+  /** false = one file at a time (Split PDF). Default: several files. */
+  multiple?: boolean;
   onFiles: (files: File[]) => void;
 }
 
-export function DropZone({ accept, title, hint, compact = false, onFiles }: DropZoneProps) {
+export function DropZone({ accept, title, hint, compact = false, multiple = true, onFiles }: DropZoneProps) {
   const [dragOver, setDragOver] = useState(false);
 
   function onDrop(event: DragEvent) {
@@ -46,7 +48,7 @@ export function DropZone({ accept, title, hint, compact = false, onFiles }: Drop
       <input
         type="file"
         accept={accept}
-        multiple
+        multiple={multiple}
         className="sr-only"
         onChange={(e: ChangeEvent<HTMLInputElement>) => {
           if (e.target.files?.length) onFiles(Array.from(e.target.files));

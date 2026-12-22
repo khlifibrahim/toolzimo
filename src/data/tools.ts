@@ -51,6 +51,14 @@ export const tools: Tool[] = [
     keywords: 'combine join pdf files document',
     available: true,
   },
+  {
+    slug: 'split-pdf',
+    name: 'Split PDF',
+    description: 'Split a PDF by page ranges, or pull out only the pages you need.',
+    icon: 'callSplit',
+    keywords: 'extract separate pages cut pdf document',
+    available: true,
+  },
 ];
 
 export const availableTools = tools.filter((tool) => tool.available);
