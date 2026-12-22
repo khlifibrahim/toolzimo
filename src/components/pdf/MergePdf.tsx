@@ -2,7 +2,8 @@
 // Files are read in the browser; nothing is uploaded.
 import { useState } from 'react';
 import { downloadBytes } from '../../lib/imageLoad';
-import { PdfReadError, countPages, formatFileSize, mergePdfs } from '../../lib/mergePdf';
+import { mergePdfs } from '../../lib/mergePdf';
+import { PdfReadError, countPages, formatFileSize, isPdfFile } from '../../lib/pdfCore';
 import { Icon } from '../ui/Icon';
 import { DropZone } from './DropZone';
 import { SortableList, type SortableItem } from './SortableList';
@@ -15,16 +16,12 @@ interface PdfItem extends SortableItem {
 
 type Status = { kind: 'idle' } | { kind: 'reading' } | { kind: 'merging' } | { kind: 'error'; message: string };
 
-function isPdf(file: File) {
-  return file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
-}
-
 export default function MergePdf() {
   const [items, setItems] = useState<PdfItem[]>([]);
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
 
   async function addFiles(files: File[]) {
-    const pdfs = files.filter(isPdf);
+    const pdfs = files.filter(isPdfFile);
     const problems: string[] = [];
     if (pdfs.length < files.length) problems.push('Only PDF files can be merged.');
 

@@ -1,7 +1,8 @@
 import { PDFDocument } from 'pdf-lib';
 import { describe, expect, it } from 'vitest';
 import { ENCRYPTED_PDF } from './__fixtures__/pdfs';
-import { PdfReadError, countPages, formatFileSize, mergePdfs } from './mergePdf';
+import { mergePdfs } from './mergePdf';
+import { PdfReadError, countPages, formatFileSize } from './pdfCore';
 
 /** Build a test PDF whose pages have the given widths (so we can check order). */
 async function makePdf(widths: number[]): Promise<Uint8Array> {
